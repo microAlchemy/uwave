@@ -528,8 +528,11 @@ impl SystemState {
                 .show(ui, |ui| {
                     ui.add_space(max_height * 0.1);
                     ui.vertical_centered(|ui| {
-                        ui.label(RichText::new("🏄 Surfer").monospace().size(24.));
-                        ui.add_space(20.);
+                        #[cfg(not(feature = "vscode"))]
+                        {
+                            ui.label(RichText::new("🏄 Surfer").monospace().size(24.));
+                            ui.add_space(20.);
+                        }
                         let layout = Layout::top_down(Align::LEFT);
                         ui.allocate_ui_with_layout(
                             Vec2 {
