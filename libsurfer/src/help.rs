@@ -73,11 +73,14 @@ impl SystemState {
 
         controls_listing(ui, &self.user.config.shortcuts);
 
-        ui.add_space(20.0);
-        ui.separator();
-        ui.add_space(20.0);
+        #[cfg(not(feature = "vscode"))]
+        {
+            ui.add_space(20.0);
+            ui.separator();
+            ui.add_space(20.0);
+        }
 
-        #[cfg(target_arch = "wasm32")]
+        #[cfg(all(target_arch = "wasm32", not(feature = "vscode")))]
         {
             ui.label(RichText::new(
             "Note that this web based version is a bit slower than a natively installed version. There may also be a long delay with unresponsiveness when loading large waveforms because the web assembly version does not currently support multi threading.",
